@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wan Jian Gui Zong - Cyber Xianxia Gesture Control</title>
+    
+    <link rel="stylesheet" href="style.css">
+    
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+                "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+            }
+        }
+    </script>
+</head>
+<body>
+
+    <div id="loading">
+        <div class="spinner"></div>
+        <h2>Initializing Immortal Realm...</h2>
+        <p>Allow camera access to cultivate.</p>
+        <button id="start-btn" style="display:none">Enter the Void</button>
+    </div>
+
+    <div id="ui-layer">
+        <div>
+            <h1><span class="chinese-title">万剑归宗</span><br>Cyber Xianxia</h1>
+            <div id="status">System: Waiting for Qi (Hands)...</div>
+        </div>
+
+        <div id="controls-guide">
+            <h3>Cultivation Manual</h3>
+            <p><span class="key-gesture">Open Palm:</span> Disperse / Defense Array</p>
+            <p><span class="key-gesture">Fist Clench:</span> Gather Qi (Hold) -> Attack</p>
+            <p><span class="key-gesture">One Finger:</span> Spirit Sword Beam</p>
+            <p><span class="key-gesture">Two Hands Circle:</span> Vortex Formation</p>
+            <p><span class="key-gesture">Hands Together:</span> Merge Swords</p>
+        </div>
+    </div>
+
+    <div id="canvas-container"></div>
+    <video id="video-debug" playsinline></video>
+
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/control_utils/control_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+
+    <script type="module" src="script.js"></script>
+</body>
+</html>

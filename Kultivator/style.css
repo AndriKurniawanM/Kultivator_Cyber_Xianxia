@@ -1,0 +1,141 @@
+@import url('https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Orbitron:wght@400;700&display=swap');
+
+body {
+    margin: 0;
+    overflow: hidden;
+    background-color: #000814;
+    font-family: 'Orbitron', sans-serif;
+    user-select: none;
+}
+
+#canvas-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+#ui-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+    pointer-events: none;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+h1 {
+    color: #00f0ff;
+    text-shadow: 0 0 10px #00f0ff, 0 0 20px #0000ff;
+    text-align: center;
+    margin: 0;
+    font-size: 2.5rem;
+    letter-spacing: 2px;
+}
+
+.chinese-title {
+    font-family: 'Ma Shan Zheng', cursive;
+    font-size: 3.5rem;
+    color: #fff;
+    text-shadow: 0 0 15px #ffd700;
+    display: block;
+    margin-bottom: 10px;
+}
+
+#status {
+    text-align: center;
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 1.2rem;
+    margin-top: 10px;
+    background: rgba(0, 0, 0, 0.5);
+    padding: 5px 15px;
+    border-radius: 20px;
+    display: inline-block;
+    align-self: center;
+    border: 1px solid #00f0ff;
+}
+
+#controls-guide {
+    color: #aaa;
+    font-size: 0.9rem;
+    text-align: left;
+    background: rgba(0, 8, 20, 0.8);
+    padding: 15px;
+    border-radius: 8px;
+    border-left: 3px solid #00f0ff;
+    max-width: 300px;
+}
+
+.key-gesture {
+    color: #ffd700;
+    font-weight: bold;
+}
+
+#loading {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #000814;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #00f0ff;
+    transition: opacity 0.5s;
+}
+
+.spinner {
+    width: 50px;
+    height: 50px;
+    border: 3px solid transparent;
+    border-top: 3px solid #00f0ff;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin-bottom: 20px;
+    box-shadow: 0 0 15px #00f0ff;
+}
+
+@keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+#video-debug {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    width: 160px;
+    height: 120px;
+    opacity: 0.3;
+    transform: scaleX(-1); /* Efek Cermin */
+    border: 1px solid #00f0ff;
+    z-index: 5;
+}
+
+#start-btn {
+    background: transparent;
+    color: #00f0ff;
+    border: 2px solid #00f0ff;
+    padding: 15px 40px;
+    font-size: 1.5rem;
+    font-family: 'Orbitron';
+    cursor: pointer;
+    margin-top: 20px;
+    text-transform: uppercase;
+    box-shadow: 0 0 10px #00f0ff;
+    transition: all 0.3s;
+}
+
+#start-btn:hover {
+    background: #00f0ff;
+    color: #000;
+    box-shadow: 0 0 30px #00f0ff;
+}
