@@ -233,7 +233,19 @@ class Sword {
                 this.velocity.add(this.target);
                 this.velocity.multiplyScalar(0.96);
         }
-
+    else if (state === 'MERGE') {
+            // Membentuk Pedang Raksasa (Garis Lurus Vertikal/Horizontal)
+            // Mengatur pedang berbaris berdasarkan index-nya
+            const linePos = (this.index - CONFIG.swordCount / 2) * 0.05;
+            
+            this.target.set(0, linePos, 0); // Membentuk garis vertikal di tengah
+            
+            // Gerakan scara magnetik yang kuat ke posisi baris
+            const dir = new THREE.Vector3().copy(this.target).sub(currentPos);
+            this.velocity.add(dir.multiplyScalar(0.1));
+            this.velocity.multiplyScalar(0.9); // Redaman agar tidak goyang
+        }
+        // -----------------------------
         // Terapkan kecepatan ke posisi
         this.mesh.position.add(this.velocity);
         
@@ -317,25 +329,34 @@ function determineState(results) {
         const left = hands[0];
         const right = hands[1];
         
-        // 1. Kedua Tangan Mengepal -> GATHER (Kumpulkan Energi)
+        // ... di dalam function determineState(results) ...
+
+        // 1. Kedua Tangan Mengepal -> GATHER
         if (isFist(left) && isFist(right)) {
             currentState = 'GATHER';
             statusEl.innerHTML = "Technique: <span style='color:#f00'>GATHERING QI</span>";
             if(Math.random() < 0.1) playSound('hum');
         }
-        // 2. Keduanya Terbuka -> DISPERSE (Menyebar/Bertahan)
+        // 2. Keduanya Terbuka -> Cek Jarak
         else if (!isFist(left) && !isFist(right) && !isPointing(left)) {
-                // Cek jarak antara kedua tangan untuk mode Vortex
-                const lx = left[9].x, rx = right[9].x; // Buku jari tengah
-                const dist = Math.abs(lx - rx);
-                
-                if (dist < 0.2) {
-                    currentState = 'VORTEX';
-                    statusEl.innerHTML = "Technique: <span style='color:#ff0'>VOID VORTEX</span>";
-                } else {
-                    currentState = 'DISPERSE';
-                    statusEl.innerHTML = "Technique: <span style='color:#0ff'>SWORD SHIELD</span>";
-                }
+              // Cek jarak antara kedua tangan (titik tengah telapak/buku jari)
+              const lx = left[9].x, rx = right[9].x; 
+              const dist = Math.abs(lx - rx);
+              
+              // LOGIKA BARU:
+              if (dist < 0.08) { 
+                  // Jarak SANGAT DEKAT (< 0.08) = MERGE (Menempel/Berdoa)
+                  currentState = 'MERGE';
+                  statusEl.innerHTML = "Technique: <span style='color:#fff; text-shadow:0 0 10px gold'>HEAVENLY SWORD MERGE</span>";
+              } else if (dist < 0.25) {
+                  // Jarak DEKAT (0.08 - 0.25) = VORTEX (Memutar)
+                  currentState = 'VORTEX';
+                  statusEl.innerHTML = "Technique: <span style='color:#ff0'>VOID VORTEX</span>";
+              } else {
+                  // Jarak JAUH = DISPERSE (Menyebar)
+                  currentState = 'DISPERSE';
+                  statusEl.innerHTML = "Technique: <span style='color:#0ff'>SWORD SHIELD</span>";
+              }
         }
     } else if (handCount === 1) {
         const hand = hands[0];
