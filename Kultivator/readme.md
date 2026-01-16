@@ -33,8 +33,9 @@ Jika kamu memiliki Python terinstall, buka terminal/CMD di folder proyek ini dan
 ```bash
 python -m http.server
 Lalu buka browser di http://localhost:8000.
-
+```
 ⚠️ Catatan
 Izin Kamera: Pastikan untuk mengizinkan akses webcam saat browser memintanya.
 
 Performa: Jika terasa berat (lag), kurangi jumlah pedang (swordCount) di dalam file script.js pada bagian CONFIG.
+
